@@ -27,3 +27,32 @@
   - Markdown 可讀
   - `git diff --no-index /dev/null <file>` 或其他唯讀方式可檢查內容
   - 完成後把 OPS-001 改為 `READY_FOR_REVIEW`
+
+## OPS-002：Source of Truth & Data Source Inventory
+
+- Status：PAUSED / NOT_COMPLETED
+- 說明：此任務曾在 PM 規劃階段提出，用於完整盤點 Source of Truth 與所有資料來源；目前尚未完成完整資料盤點，後續正式接資料前必須重新啟動並完成 Review。
+
+## OPS-003：Mock Dashboard Prototype
+
+- Owner：Codex
+- Status：REVIEW_PASS
+- Change Level：L1
+- Scope：以隔離 mock data 製作可直接在本機瀏覽器開啟的唯讀、responsive HTML/CSS/JS 儀表板原型，供老闆／廣告／行銷／總務檢視畫面與資訊架構。
+- 指定檔案：
+  - `index.html`
+  - `assets/styles.css`
+  - `assets/mock-data.js`
+  - `assets/app.js`
+- 包含：公司總覽、品牌頁、商品詳細頁、庫存中心；導覽、期間子按鈕、搜尋／篩選／排序與 SKU／規格 drill-down 的前端示意。
+- 資料邊界：僅可使用 `assets/mock-data.js` 的虛構資料；所有狀態示意必須標示「原表既有判斷（Mock）」；未確認指標或來源須標示 Mock／TBD。
+- 禁止：任何 Google Sheets、Meta、ROAS、調爆、結單、進銷存、Excel/NAS 或其他 Production Data Source 的連線、讀寫；不得安裝套件、使用框架、建立後端、部署、做 PWA、commit。
+- Acceptance：
+  - 四個核心頁可由左側導覽與頁面操作切換
+  - 首頁對所有角色一致，且畫面僅唯讀
+  - 公司總覽包含日期選擇、今日業績、廣告花費、整體 ROAS、訂單量（Mock/TBD）、品牌表現、既有判斷示意、趨勢與庫存概況
+  - 品牌頁商品列表含指定廣告／ROAS／購物車率欄位與 Mock 判斷，且不直接展示完整庫存
+  - 商品頁包含核心表現、既有判斷、趨勢、完整庫存、資料來源／更新狀態及 SKU／規格入口
+  - 庫存中心含指定庫存欄位、搜尋、排序、篩選與 SKU／規格 drill-down
+  - 以常見 Mac／Windows 瀏覽器可開啟的靜態檔案實作，並完成基本靜態檢查
+- Handoff：Claude Review 與 Follow-up Review 均為 PASS；本原型僅使用 Mock Data／非正式資料，無 Production Data Source 連線；使用者已批准建立本機 commit。

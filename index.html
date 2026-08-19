@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="華麗熊營運決策儀表板 mock prototype" />
+    <title>華麗熊｜營運決策儀表板 Prototype</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主導覽">
+        <a class="brand-lockup" href="#overview" data-nav="overview">
+          <span class="brand-mark">H</span>
+          <span>華麗熊<small>營運決策儀表板</small></span>
+        </a>
+        <nav class="main-nav">
+          <button class="nav-item active" data-nav="overview"><span>◫</span>公司總覽</button>
+          <button class="nav-item" data-nav="brand"><span>◇</span>品牌頁</button>
+          <button class="nav-item" data-nav="product"><span>□</span>商品詳細頁</button>
+          <button class="nav-item" data-nav="inventory"><span>▤</span>庫存中心</button>
+        </nav>
+        <div class="sidebar-foot"><span class="mock-dot"></span>Mock Prototype<br /><small>唯讀展示・非正式資料</small></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" aria-label="開啟導覽">☰</button>
+          <div><p class="eyebrow">所有有權限者首頁相同</p><h1 id="page-title">公司總覽</h1></div>
+          <div class="topbar-meta"><span>資料更新</span><strong>Mock · 今日 10:32</strong></div>
+        </header>
+
+        <section id="overview" class="page active-page" aria-labelledby="page-title">
+          <div class="page-intro"><div><p class="eyebrow">COMPANY OVERVIEW</p><h2>今天的營運全貌</h2><p>以既有資料與既有判斷為優先的唯讀介面示意。</p></div><div class="periods" data-periods><button class="active">今天</button><button>7 天</button><button>30 天</button><button>90 天</button></div></div>
+          <div class="metric-grid" id="company-metrics"></div>
+          <div class="dashboard-grid two-thirds">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">BRAND PERFORMANCE</p><h3>品牌表現</h3></div><button class="link-button" data-nav="brand">查看品牌頁 →</button></div><div id="brand-performance" class="brand-performance"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ORIGINAL STATUS</p><h3>原表既有判斷（Mock）</h3></div><span class="chip muted">不新增規則</span></div><div id="company-decisions" class="decision-list"></div></article>
+          </div>
+          <div class="dashboard-grid equal">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3>公司趨勢</h3></div><div class="segmented" data-chart-switch><button class="active">業績</button><button>花費</button><button>ROAS</button></div></div><div id="company-chart" class="chart-wrap" aria-label="公司業績趨勢圖"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY SNAPSHOT</p><h3>庫存概況</h3></div><button class="link-button" data-nav="inventory">庫存中心 →</button></div><div id="inventory-snapshot" class="inventory-snapshot"></div><p class="source-note">顯示方式為 Mock；正式彙總口徑仍待確認。</p></article>
+          </div>
+        </section>
+
+        <section id="brand" class="page" aria-labelledby="brand-heading">
+          <div class="page-intro"><div><p class="eyebrow">BRAND DETAIL</p><h2 id="brand-heading">森淨居所</h2><p>品牌層級只保留廣告與營運表現；完整庫存請進商品詳細頁。</p></div><div class="brand-switch"><label for="brand-select">品牌</label><select id="brand-select"></select></div></div>
+          <div id="brand-metrics" class="metric-grid compact"></div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRODUCT PERFORMANCE</p><h3>商品列表</h3></div><span class="chip muted">數值皆為 Mock</span></div><div class="table-scroll"><table><thead><tr><th>商品</th><th>今日業績</th><th>花費</th><th>今日業績÷花費</th><th>1 日 ROAS</th><th>4 日 ROAS</th><th>購物車率</th><th>原表既有判斷（Mock）</th><th></th></tr></thead><tbody id="brand-products"></tbody></table></div></article>
+        </section>
+
+        <section id="product" class="page" aria-labelledby="product-heading">
+          <div class="breadcrumb"><button data-nav="brand">品牌頁</button><span>／</span><span id="product-brand-breadcrumb">森淨居所</span></div>
+          <div class="page-intro"><div><p class="eyebrow">PRODUCT DETAIL</p><h2 id="product-heading">潔廁慕斯</h2><p id="product-subtitle">品牌：森淨居所 ｜ Product ID：Mock-P001 ｜ 資料匹配：Mock</p></div><div class="periods" data-periods><button class="active">今天</button><button>7 天</button><button>30 天</button><button>90 天</button></div></div>
+          <div id="product-metrics" class="metric-grid"></div>
+          <div class="dashboard-grid equal">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ORIGINAL STATUS</p><h3>原表既有判斷（Mock）</h3></div><span class="chip muted">忠實示意</span></div><div id="product-decisions" class="decision-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3>表現趨勢</h3></div><div class="segmented"><button class="active">業績</button><button>花費</button><button>ROAS</button><button>購物車率</button></div></div><div id="product-chart" class="chart-wrap"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h3>庫存概況</h3></div><button id="show-variants" class="outline-button">查看 SKU／規格 →</button></div><div id="product-inventory" class="inventory-detail"></div><p class="source-note">所有庫存數字為 Mock。正式來源、公式與更新時間均待確認。</p></article>
+          <article class="panel sources-panel"><div class="panel-heading"><div><p class="eyebrow">DATA TRACEABILITY</p><h3>資料來源／更新狀態</h3></div></div><div id="product-sources" class="source-grid"></div></article>
+        </section>
+
+        <section id="inventory" class="page" aria-labelledby="inventory-heading">
+          <div class="page-intro"><div><p class="eyebrow">INVENTORY CENTER</p><h2 id="inventory-heading">庫存中心</h2><p>先從全體商品找出需要查看的項目；不自行定義低庫存規則。</p></div><span class="chip muted">資料月份：Mock 2026 / 08</span></div>
+          <div id="inventory-metrics" class="metric-grid compact"></div>
+          <article class="panel"><div class="filter-bar"><label class="search"><span>⌕</span><input id="inventory-search" type="search" placeholder="搜尋商品或 SKU" /></label><select id="inventory-sort" aria-label="排序"><option value="sellable">可賣天數：低→高</option><option value="inventory">總庫存：高→低</option><option value="sales">3 日均銷：高→低</option></select><select id="inventory-reorder" aria-label="是否叫貨"><option value="all">是否叫貨：全部</option><option value="yes">是否叫貨：是</option><option value="no">是否叫貨：否</option></select><select id="inventory-grade" aria-label="商品評級"><option value="all">商品評級：全部</option><option value="A">A 級</option><option value="B">B 級</option><option value="C">C 級</option></select></div><div class="table-scroll"><table><thead><tr><th>商品</th><th>總庫存</th><th>欠客</th><th>3 日平均日銷量</th><th>路上貨</th><th>可賣天數</th><th>是否叫貨</th><th>商品評級</th><th>叫貨量</th><th></th></tr></thead><tbody id="inventory-products"></tbody></table></div></article>
+        </section>
+      </main>
+    </div>
+    <dialog id="variant-dialog"><div class="dialog-heading"><div><p class="eyebrow">SKU / VARIANT</p><h2 id="variant-title">商品規格</h2></div><button class="icon-button" id="close-variants" aria-label="關閉">×</button></div><p class="source-note">僅供資訊架構展示，規格與庫存皆為 Mock。</p><div class="table-scroll"><table><thead><tr><th>SKU／規格</th><th>庫存</th><th>欠客</th><th>路上貨</th></tr></thead><tbody id="variant-list"></tbody></table></div></dialog>
+    <script src="assets/mock-data.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
