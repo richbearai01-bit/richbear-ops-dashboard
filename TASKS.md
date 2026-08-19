@@ -56,3 +56,15 @@
   - 庫存中心含指定庫存欄位、搜尋、排序、篩選與 SKU／規格 drill-down
   - 以常見 Mac／Windows 瀏覽器可開啟的靜態檔案實作，並完成基本靜態檢查
 - Handoff：Claude Review 與 Follow-up Review 均為 PASS；本原型僅使用 Mock Data／非正式資料，無 Production Data Source 連線；使用者已批准建立本機 commit。
+
+## OPS-004：Public Prototype Preview
+
+- Owner：Codex
+- Status：IN_PROGRESS
+- Change Level：L1
+- Approved source commit：`c55f84c78393b4f235bdbc5affaad24d3444146e`
+- Scope：只將通過 Review 的 OPS-003 Mock Dashboard Prototype 發布為免費公開測試網址，供老闆與同事進行 UI／需求驗收。
+- 發布方案：GitHub public repository `richbear-ops-dashboard` + GitHub Pages（`main` branch、root）。
+- 安全限制：只發布核准 commit 中的 Mock Prototype；不得加入 Production Data、secrets、API keys 或 credentials；不得連接 Google Sheets、Meta、NAS、Excel 或其他正式資料；不得增加後端、PWA、登入系統或修改 Dashboard UI。
+- 前置驗證：`main`、working tree clean、OPS-003 `REVIEW_PASS`、Prototype 指定檔案與 Approved source commit 完全一致，均已確認；GitHub CLI 已登入 `richbearai01-bit`。
+- Next action：建立 public repository、push `main`、設定 GitHub Pages（`main` / root）並讀回驗證。

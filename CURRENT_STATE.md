@@ -2,12 +2,12 @@
 
 - Project：華麗熊營運決策儀表板
 - Repository：`richbear-ops-dashboard`
-- Stage：Mock Prototype Review Pass
-- Current Step：OPS-003 — Mock Dashboard Prototype
+- Stage：Public Prototype Preview In Progress
+- Current Step：OPS-004 — Public Prototype Preview
 - Production：尚未建立
 - Application Code：靜態 HTML/CSS/JS Mock Prototype 已完成 Claude Review PASS；僅含 Mock Data／非正式資料
 - Current Branch：main
-- Remote：尚未設定
+- Remote：尚未設定；GitHub CLI 已確認登入 `richbearai01-bit`，準備建立 public repository 與 Pages
 - V1 Product：唯讀營運決策儀表板
 - Confirmed Navigation Concept：公司總覽 → 品牌總覽 → 品牌頁 → 商品頁；庫存可再深入 SKU / 規格
 - V1 Must Show：既有數據、既有 Sheet 判斷結果與建議、篩選、子按鈕、Drill-down、歷史趨勢
