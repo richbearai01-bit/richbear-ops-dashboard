@@ -7,7 +7,8 @@
 - Production：尚未建立
 - Application Code：靜態 HTML/CSS/JS Mock Prototype 已完成 Claude Review PASS；僅含 Mock Data／非正式資料
 - Current Branch：main
-- Remote：尚未設定；GitHub CLI 已確認登入 `richbearai01-bit`，準備建立 public repository 與 Pages
+- Remote：`origin` = `https://github.com/richbearai01-bit/richbear-ops-dashboard.git`；`main` 與 `origin/main` 同步於 `e53a8b0`
+- Public Preview：GitHub Pages 已讀回 `built`、public、HTTPS enforced、`main` / root；2026-08-20 驗證首頁與 CSS／Mock Data／App JS 均為 HTTP 200。使用者已實際確認公開 Preview 可正常開啟，OPS-004 = REVIEW_PASS，尚未標 DONE。
 - V1 Product：唯讀營運決策儀表板
 - Confirmed Navigation Concept：公司總覽 → 品牌總覽 → 品牌頁 → 商品頁；庫存可再深入 SKU / 規格
 - V1 Must Show：既有數據、既有 Sheet 判斷結果與建議、篩選、子按鈕、Drill-down、歷史趨勢

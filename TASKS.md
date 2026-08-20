@@ -60,11 +60,13 @@
 ## OPS-004：Public Prototype Preview
 
 - Owner：Codex
-- Status：IN_PROGRESS
+- Status：REVIEW_PASS
 - Change Level：L1
 - Approved source commit：`c55f84c78393b4f235bdbc5affaad24d3444146e`
 - Scope：只將通過 Review 的 OPS-003 Mock Dashboard Prototype 發布為免費公開測試網址，供老闆與同事進行 UI／需求驗收。
 - 發布方案：GitHub public repository `richbear-ops-dashboard` + GitHub Pages（`main` branch、root）。
 - 安全限制：只發布核准 commit 中的 Mock Prototype；不得加入 Production Data、secrets、API keys 或 credentials；不得連接 Google Sheets、Meta、NAS、Excel 或其他正式資料；不得增加後端、PWA、登入系統或修改 Dashboard UI。
 - 前置驗證：`main`、working tree clean、OPS-003 `REVIEW_PASS`、Prototype 指定檔案與 Approved source commit 完全一致，均已確認；GitHub CLI 已登入 `richbearai01-bit`。
-- Next action：建立 public repository、push `main`、設定 GitHub Pages（`main` / root）並讀回驗證。
+- Verification (2026-08-20)：GitHub Pages 讀回為 `built`、public、HTTPS enforced、`main` / root；公開首頁與 `assets/styles.css`、`assets/mock-data.js`、`assets/app.js` 均回應 HTTP 200。OPS-003 四個核准 artifact 相對於 Approved source commit 無差異。
+- Review (2026-08-20)：使用者（本 Task 指定 Reviewer）已實際確認公開 Preview 可正常開啟；Codex 唯讀驗證 GitHub Pages = built、`index.html`／`assets/styles.css`／`assets/mock-data.js`／`assets/app.js` 均 HTTP 200。依 Task Status Flow 更新為 REVIEW_PASS。
+- Next action：待使用者宣告收尾後方可標 DONE。
