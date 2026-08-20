@@ -3,72 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="華麗熊營運決策儀表板 mock prototype" />
-    <title>華麗熊｜營運決策儀表板 Prototype</title>
+    <meta name="description" content="華麗熊營運決策儀表板 v0.2 Mock Prototype" />
+    <title>華麗熊｜營運決策儀表板 v0.2 Mock</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar" aria-label="主導覽">
-        <a class="brand-lockup" href="#overview" data-nav="overview">
-          <span class="brand-mark">H</span>
-          <span>華麗熊<small>營運決策儀表板</small></span>
-        </a>
+        <a class="brand-lockup" href="#overview" data-nav="overview"><span class="brand-mark">H</span><span>華麗熊<small>營運決策儀表板</small></span></a>
         <nav class="main-nav">
           <button class="nav-item active" data-nav="overview"><span>◫</span>公司總覽</button>
           <button class="nav-item" data-nav="brand"><span>◇</span>品牌頁</button>
           <button class="nav-item" data-nav="product"><span>□</span>商品詳細頁</button>
+          <button class="nav-item" data-nav="my-products"><span>◉</span>我的負責商品</button>
           <button class="nav-item" data-nav="inventory"><span>▤</span>庫存中心</button>
         </nav>
-        <div class="sidebar-foot"><span class="mock-dot"></span>Mock Prototype<br /><small>唯讀展示・非正式資料</small></div>
+        <div class="sidebar-foot"><span class="mock-dot"></span>Mock Prototype v0.2<br /><small>唯讀展示・非正式資料</small></div>
       </aside>
 
       <main class="main-content">
         <header class="topbar">
           <button class="menu-toggle" aria-label="開啟導覽">☰</button>
-          <div><p class="eyebrow">所有有權限者首頁相同</p><h1 id="page-title">公司總覽</h1></div>
-          <div class="topbar-meta"><span>資料更新</span><strong>Mock · 今日 10:32</strong></div>
+          <div class="page-heading"><p class="eyebrow">所有有權限者首頁相同</p><h1 id="page-title">公司總覽</h1></div>
+          <div class="global-search-wrap">
+            <label class="search global-search"><span>⌕</span><input id="global-search" type="search" autocomplete="off" placeholder="搜尋商品、廣告負責人、行銷負責人" /></label>
+            <div id="global-search-results" class="search-results" hidden></div>
+          </div>
+          <div class="topbar-meta"><span>資料狀態</span><strong>Mock Fixture · 無外部連線</strong></div>
         </header>
 
-        <section id="overview" class="page active-page" aria-labelledby="page-title">
-          <div class="page-intro"><div><p class="eyebrow">COMPANY OVERVIEW</p><h2>今天的營運全貌</h2><p>以既有資料與既有判斷為優先的唯讀介面示意。</p></div><div class="periods" data-periods><button class="active">今天</button><button>7 天</button><button>30 天</button><button>90 天</button></div></div>
-          <div class="metric-grid" id="company-metrics"></div>
+        <section id="overview" class="page active-page">
+          <div class="page-intro cockpit-intro"><div><p class="eyebrow">OPERATIONS COCKPIT · MOCK</p><h2>公司營運駕駛艙</h2><p id="company-period-note">期間口徑：1 天（Mock fixture）。</p></div><div class="toolbar-stack"><div class="periods" data-period-scope="company"><button class="active" data-period="today">1天</button><button data-period="7d">7天</button><button data-period="30d">30天</button><button data-period="90d">90天</button></div><span class="chip mock">唯讀・來源待 OPS-002 確認</span></div></div>
+          <div id="company-metrics" class="metric-grid"></div>
           <div class="dashboard-grid two-thirds">
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">BRAND PERFORMANCE</p><h3>品牌表現</h3></div><button class="link-button" data-nav="brand">查看品牌頁 →</button></div><div id="brand-performance" class="brand-performance"></div></article>
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ORIGINAL STATUS</p><h3>原表既有判斷（Mock）</h3></div><span class="chip muted">不新增規則</span></div><div id="company-decisions" class="decision-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">BRAND PERFORMANCE</p><h3>品牌表現</h3><p class="panel-copy">依今日 Mock 指標排序；可點選查看品牌趨勢與明細。</p></div><button class="link-button" data-nav="brand">查看品牌頁 →</button></div><div id="brand-performance" class="brand-performance"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">BRAND RANKING</p><h3>品牌排行</h3></div><span class="chip muted">依選定期間 Mock 花費排序</span></div><div class="table-scroll"><table class="company-brand-table"><thead><tr><th>品牌</th><th>業績</th><th>花費</th><th>ROAS</th><th>FB購買率</th></tr></thead><tbody id="company-brand-ranking"></tbody></table></div></article>
           </div>
           <div class="dashboard-grid equal">
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3>公司趨勢</h3></div><div class="segmented" data-chart-switch><button class="active">業績</button><button>花費</button><button>ROAS</button></div></div><div id="company-chart" class="chart-wrap" aria-label="公司業績趨勢圖"></div></article>
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY SNAPSHOT</p><h3>庫存概況</h3></div><button class="link-button" data-nav="inventory">庫存中心 →</button></div><div id="inventory-snapshot" class="inventory-snapshot"></div><p class="source-note">顯示方式為 Mock；正式彙總口徑仍待確認。</p></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3 id="company-chart-title">1 天公司趨勢</h3></div><div class="segmented" data-chart-scope="company"><button class="active" data-chart-kind="revenue">業績</button><button data-chart-kind="spend">花費</button><button data-chart-kind="roas">ROAS</button></div></div><div id="company-chart" class="chart-wrap"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY SNAPSHOT</p><h3>庫存概況</h3></div><button class="link-button" data-nav="inventory">庫存中心 →</button></div><div id="inventory-snapshot" class="inventory-snapshot"></div><p class="source-note">Mock／TBD。無低庫存、危險庫存或叫貨商業規則。</p></article>
           </div>
         </section>
 
-        <section id="brand" class="page" aria-labelledby="brand-heading">
-          <div class="page-intro"><div><p class="eyebrow">BRAND DETAIL</p><h2 id="brand-heading">森淨居所</h2><p>品牌層級只保留廣告與營運表現；完整庫存請進商品詳細頁。</p></div><div class="brand-switch"><label for="brand-select">品牌</label><select id="brand-select"></select></div></div>
+        <section id="brand" class="page">
+          <div class="page-intro"><div><p class="eyebrow">BRAND DETAIL · MOCK</p><h2 id="brand-heading">森淨居所</h2><p id="brand-period-note">期間口徑：今天（Mock fixture）。</p></div><div class="toolbar-stack"><div class="brand-switch"><label for="brand-select">品牌</label><select id="brand-select"></select></div><div class="periods" data-period-scope="brand"><button class="active" data-period="today">今天</button><button data-period="7d">7 天</button><button data-period="30d">30 天</button><button data-period="month">本月</button></div></div></div>
           <div id="brand-metrics" class="metric-grid compact"></div>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRODUCT PERFORMANCE</p><h3>商品列表</h3></div><span class="chip muted">數值皆為 Mock</span></div><div class="table-scroll"><table><thead><tr><th>商品</th><th>今日業績</th><th>花費</th><th>今日業績÷花費</th><th>1 日 ROAS</th><th>4 日 ROAS</th><th>購物車率</th><th>原表既有判斷（Mock）</th><th></th></tr></thead><tbody id="brand-products"></tbody></table></div></article>
+          <div class="dashboard-grid equal">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PERFORMANCE TREND</p><h3 id="brand-chart-title">業績趨勢</h3></div><div class="segmented" data-chart-scope="brand"><button class="active" data-chart-kind="revenue">業績</button><button data-chart-kind="spend">花費</button><button data-chart-kind="roas">ROAS</button><button data-chart-kind="purchaseRate">FB 購買率</button></div></div><div id="brand-chart" class="chart-wrap"></div><p class="source-note">FB 購買率：Mock／候選口徑待 OPS-002 正式確認；分母 0/null 顯示 N/A。</p></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ROLLING 4 DAYS</p><h3>近 4 天彙總</h3></div><span class="chip mock">Mock</span></div><div id="brand-four-day" class="summary-list"></div><div id="brand-month-summary" class="summary-callout"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DAILY PERFORMANCE</p><h3>近期每日表現</h3></div><span class="chip muted">Mock 時序資料</span></div><div class="table-scroll"><table><thead><tr><th>日期</th><th>業績</th><th>花費</th><th>ROAS</th><th>FB 購買率</th></tr></thead><tbody id="brand-daily-table"></tbody></table></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SPEND TOP 10</p><h3>花費 Top 10</h3><p class="panel-copy">候選商品／素材顯示名稱，不代表 Meta creative_id。</p></div><span class="chip mock">ORIGINAL STATUS：Mock / 待正式來源</span></div><div class="table-scroll"><table class="wide-table"><thead><tr><th>商品／素材名稱</th><th>花費</th><th>業績</th><th>ROAS</th><th>ORIGINAL STATUS</th></tr></thead><tbody id="brand-top-ten"></tbody></table></div></article>
         </section>
 
-        <section id="product" class="page" aria-labelledby="product-heading">
+        <section id="product" class="page">
           <div class="breadcrumb"><button data-nav="brand">品牌頁</button><span>／</span><span id="product-brand-breadcrumb">森淨居所</span></div>
-          <div class="page-intro"><div><p class="eyebrow">PRODUCT DETAIL</p><h2 id="product-heading">潔廁慕斯</h2><p id="product-subtitle">品牌：森淨居所 ｜ Product ID：Mock-P001 ｜ 資料匹配：Mock</p></div><div class="periods" data-periods><button class="active">今天</button><button>7 天</button><button>30 天</button><button>90 天</button></div></div>
+          <div class="page-intro"><div><p class="eyebrow">PRODUCT 360 · MOCK</p><h2 id="product-heading">潔廁慕斯</h2><p id="product-subtitle">資料匹配：Mock。</p></div><div class="toolbar-stack"><label class="search product-search"><span>⌕</span><input id="product-search" type="search" autocomplete="off" placeholder="快速切換商品或負責人" /></label><div class="periods" data-period-scope="product"><button class="active" data-period="today">今天</button><button data-period="7d">7 天</button><button data-period="30d">30 天</button><button data-period="month">本月</button></div></div></div>
+          <div id="product-search-results" class="inline-results" hidden></div>
           <div id="product-metrics" class="metric-grid"></div>
           <div class="dashboard-grid equal">
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ORIGINAL STATUS</p><h3>原表既有判斷（Mock）</h3></div><span class="chip muted">忠實示意</span></div><div id="product-decisions" class="decision-list"></div></article>
-            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3>表現趨勢</h3></div><div class="segmented"><button class="active">業績</button><button>花費</button><button>ROAS</button><button>購物車率</button></div></div><div id="product-chart" class="chart-wrap"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ROLLING 4 DAYS</p><h3>近 4 天彙總</h3></div><span class="chip mock">Mock</span></div><div id="product-four-day" class="summary-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3 id="product-chart-title">業績趨勢</h3></div><div class="segmented" data-chart-scope="product"><button class="active" data-chart-kind="revenue">業績</button><button data-chart-kind="spend">花費</button><button data-chart-kind="roas">ROAS</button><button data-chart-kind="purchaseRate">FB 購買率</button></div></div><div id="product-chart" class="chart-wrap"></div></article>
           </div>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h3>庫存概況</h3></div><button id="show-variants" class="outline-button">查看 SKU／規格 →</button></div><div id="product-inventory" class="inventory-detail"></div><p class="source-note">所有庫存數字為 Mock。正式來源、公式與更新時間均待確認。</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DAILY PERFORMANCE</p><h3>每日歷史表現</h3></div><span class="chip muted">Mock / 口徑待確認</span></div><div class="table-scroll"><table><thead><tr><th>日期</th><th>業績</th><th>花費</th><th>ROAS</th><th>FB 購買率</th><th>購物車率</th></tr></thead><tbody id="product-daily-table"></tbody></table></div><p class="source-note">購物車率僅保留為次要 Mock／TBD 欄位，尚未決定正式去留與公式。</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DAILY AD PERFORMANCE · NAS/EXCEL CANDIDATE</p><h3>每日廣告表現</h3></div><div class="segmented" data-chart-scope="daily-ad"><button class="active" data-chart-kind="spend">實際花費</button><button data-chart-kind="revenue">GA業績</button><button data-chart-kind="roas">ROAS</button><button data-chart-kind="purchaseRate">購買率</button></div></div><div id="daily-ad-chart" class="chart-wrap"></div><div class="table-scroll"><table class="daily-ad-table"><thead><tr><th>日期</th><th>星期</th><th>實際花費</th><th>購買成本</th><th>購買數量</th><th>重複購物車成本</th><th>重複購物車數量</th><th>ROAS</th><th>平均客單價</th><th>GA業績</th><th>加購物車率</th><th>購買率</th><th>週廣告費</th><th>週ROAS</th><th>週GA業績</th><th>Aquila_PLAN_x</th></tr></thead><tbody id="daily-ad-table"></tbody></table></div><p class="source-note">目前：Mock。未來：NAS Automation。週欄位與 Aquila_PLAN_x 的正式定義均為 TBD；#REF!、#DIV/0!、空白只安全顯示，不當作 0。</p></article>
+          <div class="dashboard-grid equal">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">HISTORICAL OPERATIONS DATA</p><h3>歷史營運數據</h3></div><span class="chip mock">目前：人工輸入 Mock</span></div><div id="operations-chart" class="chart-wrap"></div><div class="table-scroll compact-table"><table><thead><tr><th>日期</th><th>人工輸入營運值</th><th>備註</th></tr></thead><tbody id="operations-table"></tbody></table></div><p class="source-note">未來：NAS Automation。此 UI 不知道任何 NAS／Excel 檔案、欄位或 cell/range。</p></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SNAPSHOT COMPARISON</p><h3>Snapshot 比較</h3></div><span class="chip mock">UI Prototype only</span></div><div id="snapshot-comparison" class="snapshot-grid"></div><p class="source-note">昨日最終／今日上午／今日下午只為 Mock 視覺示意；未建立排程或宣稱正式資料具此快照。</p></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">AD MATERIAL PERFORMANCE · ROLLING 4 DAYS</p><h3>近 4 天素材表現</h3></div><span class="chip mock">素材粒度與 mapping 未確認</span></div><div id="material-summary" class="metric-grid material-metrics"></div><div class="table-scroll"><table class="material-table"><thead><tr><th>素材名稱</th><th>素材花費</th><th>花費佔比</th><th>ROAS</th><th>CPA</th><th>CPC_All</th><th>CPM</th><th>CTR（全部點擊）</th><th>購買數</th><th>購買金額</th><th>購物車數</th><th>購物車成本</th></tr></thead><tbody id="material-table"></tbody></table></div><p class="source-note">所有欄位與彙總均為 Mock / UNCONFIRMED；素材名稱僅供顯示，絕不假設等於 Meta creative_id。</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h3>完整庫存</h3></div><button id="show-variants" class="outline-button">查看 SKU／規格 →</button></div><div id="product-inventory" class="inventory-detail"></div><p class="source-note">Mock／TBD；不自行定義低庫存、危險庫存或正式叫貨規則。</p></article>
           <article class="panel sources-panel"><div class="panel-heading"><div><p class="eyebrow">DATA TRACEABILITY</p><h3>資料來源／更新狀態</h3></div></div><div id="product-sources" class="source-grid"></div></article>
         </section>
 
-        <section id="inventory" class="page" aria-labelledby="inventory-heading">
-          <div class="page-intro"><div><p class="eyebrow">INVENTORY CENTER</p><h2 id="inventory-heading">庫存中心</h2><p>先從全體商品找出需要查看的項目；不自行定義低庫存規則。</p></div><span class="chip muted">資料月份：Mock 2026 / 08</span></div>
+        <section id="my-products" class="page">
+          <div class="page-intro"><div><p class="eyebrow">MY RESPONSIBLE PRODUCTS · MOCK</p><h2>我的負責商品</h2><p>直接選人查看其負責商品；純 Mock 示意，沒有登入、身份驗證或資料列權限。</p></div><span class="chip mock">多人 Mock Owner</span></div>
+          <div class="owner-sections"><section><div class="owner-section-heading"><p class="eyebrow">AD OWNERS</p><h3>廣告人員</h3></div><div id="ad-owner-people" class="people-strip"></div></section><section><div class="owner-section-heading"><p class="eyebrow">MARKETING OWNERS</p><h3>行銷人員</h3></div><div id="marketing-owner-people" class="people-strip"></div></section></div>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRODUCT RESPONSIBILITY</p><h3 id="my-products-title">選擇一位 Mock 人員</h3></div><span class="chip muted">無登入・無權限控制</span></div><div id="my-products-list" class="responsibility-grid"></div></article>
+        </section>
+
+        <section id="inventory" class="page">
+          <div class="page-intro"><div><p class="eyebrow">INVENTORY CENTER · MOCK</p><h2>庫存中心</h2><p>保留搜尋、篩選、排序與 SKU／規格 drill-down；不推導商業規則。</p></div><span class="chip muted">資料月份：Mock 2026 / 08</span></div>
           <div id="inventory-metrics" class="metric-grid compact"></div>
           <article class="panel"><div class="filter-bar"><label class="search"><span>⌕</span><input id="inventory-search" type="search" placeholder="搜尋商品或 SKU" /></label><select id="inventory-sort" aria-label="排序"><option value="sellable">可賣天數：低→高</option><option value="inventory">總庫存：高→低</option><option value="sales">3 日均銷：高→低</option></select><select id="inventory-reorder" aria-label="是否叫貨"><option value="all">是否叫貨：全部</option><option value="yes">是否叫貨：是</option><option value="no">是否叫貨：否</option></select><select id="inventory-grade" aria-label="商品評級"><option value="all">商品評級：全部</option><option value="A">A 級</option><option value="B">B 級</option><option value="C">C 級</option></select></div><div class="table-scroll"><table><thead><tr><th>商品</th><th>總庫存</th><th>欠客</th><th>3 日平均日銷量</th><th>路上貨</th><th>可賣天數</th><th>是否叫貨</th><th>商品評級</th><th>叫貨量</th><th></th></tr></thead><tbody id="inventory-products"></tbody></table></div></article>
         </section>
       </main>
     </div>
-    <dialog id="variant-dialog"><div class="dialog-heading"><div><p class="eyebrow">SKU / VARIANT</p><h2 id="variant-title">商品規格</h2></div><button class="icon-button" id="close-variants" aria-label="關閉">×</button></div><p class="source-note">僅供資訊架構展示，規格與庫存皆為 Mock。</p><div class="table-scroll"><table><thead><tr><th>SKU／規格</th><th>庫存</th><th>欠客</th><th>路上貨</th></tr></thead><tbody id="variant-list"></tbody></table></div></dialog>
+    <dialog id="variant-dialog"><div class="dialog-heading"><div><p class="eyebrow">SKU / VARIANT · MOCK</p><h2 id="variant-title">商品規格</h2></div><button class="icon-button" id="close-variants" aria-label="關閉">×</button></div><p class="source-note">僅供資訊架構展示，規格與庫存皆為 Mock。</p><div class="table-scroll"><table><thead><tr><th>SKU／規格</th><th>庫存</th><th>欠客</th><th>路上貨</th></tr></thead><tbody id="variant-list"></tbody></table></div></dialog>
     <script src="assets/mock-data.js"></script>
     <script src="assets/app.js"></script>
   </body>

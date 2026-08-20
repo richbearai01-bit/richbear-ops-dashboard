@@ -33,3 +33,18 @@
 ## Review Reminder（OPS-005 Claude OPTIONAL-1）
 
 - 素材花費表彙總列中的「整體 CPA」與「整體購物車成本」：在正式 Source／Formula 經 OPS-002 確認前，不得因其出現在彙總列而升級可信狀態；其狀態不得高於對應單列欄位 `cpa`、`cost_per_add_to_cart`（目前均為 UNCONFIRMED）。
+
+## OPS-006 Follow-up #1 — NAS Daily Ad Performance Candidates
+
+| Name | Business Meaning | Source Candidate | Formula/Logic | Status |
+| --- | --- | --- | --- | --- |
+| responsibility_type | 商品責任關係類型；候選值為 AD／MARKETING。 | TBD | Product Responsibility 候選關係：`product_id + user_id + responsibility_type`；可多人對多人。 | UNCONFIRMED |
+| actual_ad_spend | 每日廣告表候選的實際花費。 | NAS／Excel 每日廣告表候選 | TBD | UNCONFIRMED |
+| purchase_cost | 每日廣告表候選的購買成本。 | NAS／Excel 每日廣告表候選 | TBD | UNCONFIRMED |
+| repeat_cart_cost / repeat_cart_count | 每日廣告表候選的重複購物車成本／數量。 | NAS／Excel 每日廣告表候選 | TBD | UNCONFIRMED |
+| average_order_value | 每日廣告表候選的平均客單價。 | NAS／Excel 每日廣告表候選 | TBD | UNCONFIRMED |
+| ga_revenue | 每日廣告表候選的 GA業績。 | NAS／Excel 每日廣告表候選 | TBD | UNCONFIRMED |
+| add_to_cart_rate / purchase_rate | 每日廣告表候選的加購物車率／購買率。 | NAS／Excel 每日廣告表候選 | TBD；分母 0/null 與期間彙總規則待確認。 | UNCONFIRMED |
+| weekly_ad_spend / weekly_roas / weekly_ga_revenue | 每日廣告表候選的週欄位。 | NAS／Excel 每日廣告表候選 | 週的起訖、時區、彙總與公式均 TBD。 | UNCONFIRMED |
+| aquila_plan_x | 每日廣告表候選欄位。 | NAS／Excel 每日廣告表候選 | 商業定義、值域與來源均 TBD。 | UNCONFIRMED |
+| source_quality_status | 來源的錯誤／空白／可用狀態候選 metadata。 | Source Adapter metadata | `#REF!`／`#DIV/0!`／空白不可視為 0；Dashboard 只安全顯示 N/A、資料錯誤或尚無資料。 | UNCONFIRMED |

@@ -218,3 +218,10 @@ Mock 必須明示為 Mock／TBD，不能顯示成已連線資料；不得用 moc
 ## 11. No-Change Record
 
 OPS-005 僅新增本文件並同步控制文件；未修改 `index.html`、`assets/`、Dashboard UI、Google Sheets、Meta、NAS、Excel、Production、登入、排程或部署，亦未新增任何資料公式作為正式商業規則。
+
+## 12. OPS-006 Follow-up #1 Confirmed Mock Boundary Updates
+
+- Time Model：公司總覽 UI 可額外展示 rolling 90 days；它與 rolling 30 days 相同，均以 selected end date 向前連續曆日計算，絕不可混同 calendar month。正式 business timezone、daily final 與涵蓋資料仍待 OPS-002。
+- Product Responsibility：Mock 必須使用獨立的多人對多人的 `product_id + user_id + responsibility_type` 關係，候選類型至少為 AD／MARKETING；一位人員可負責多商品，同一商品可有多位同類型人員。正式 identity、有效期間、來源與權限規則仍為 UNCONFIRMED／Future L4。
+- Daily Ad Performance：商品頁可安全展示 NAS／Excel 每日廣告表的隔離 Mock 歷史視圖。已知候選欄位包含日期、星期、實際花費、購買成本、購買數量、重複購物車成本／數量、ROAS、平均客單價、GA業績、加購物車率、購買率、週廣告費／ROAS／GA業績與 Aquila_PLAN_x；所有來源、公式、週口徑與 Aquila_PLAN_x 定義都待 OPS-002。
+- Data quality：Adapter／Dashboard 未來遇到 `#REF!`、`#DIV/0!` 或空白時，必須保留品質狀態或安全顯示；不得把錯誤或空白轉換成數字 0，亦不得改寫來源資料。

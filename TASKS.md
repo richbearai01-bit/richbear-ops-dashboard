@@ -90,3 +90,22 @@
 - Review (2026-08-20)：Claude Review PASS（BLOCKER 0／IMPORTANT 0），使用者批准 Review PASS。
 - Review follow-up（Claude OPTIONAL-1）：素材花費表彙總列的「整體 CPA」「整體購物車成本」在正式 Source／Formula 確認前，不得因彙總列而升級可信狀態；提醒已同步記錄於 `DATA_DICTIONARY.md`。
 - Handoff：Review PASS；commit 由使用者批准後執行。
+
+## OPS-006：Dashboard v0.2 Mock Prototype
+
+- Owner：Codex
+- Status：REVIEW_PASS
+- Change Level：L1 / L2（僅隔離 Mock UI）
+- Scope：在既有純 HTML/CSS/JS 原型上，以隔離 Mock Fixture 擴充公司營運駕駛艙、品牌期間／趨勢／明細、商品搜尋與歷史／素材／快照視圖，以及我的負責商品 Mock view。
+- Data boundary：所有資料、期間計算與結果均為 Mock。未確認口徑／來源／公式必須在 UI 標示 Mock、TBD 或待 OPS-002 確認；不得綁定 Sheet／Excel cell 或 range。
+- Prohibited：Google Sheets、Meta、NAS／Excel 正式資料、外部 API、後端、登入、身份／權限、排程、Production write、套件／框架、部署、commit、push。
+- Acceptance：
+  - 今天／7 天／rolling 30 days／calendar month 會以實際 Mock 時序資料切換 KPI、趨勢與每日表格。
+  - 商品與 owner 的 Mock 搜尋可導向商品詳細頁；我的負責商品僅為無登入的篩選示意。
+  - 商品頁保留完整庫存、SKU drill-down、歷史營運資料、近 4 天素材表與 Snapshot 比較；所有候選／未確認值有清楚標示。
+  - 素材表與其他寬表可橫向滑動；FB 購買率在 Mock 分母為 0/null 時顯示 N/A。
+  - 不破壞公司總覽、品牌頁、商品詳細頁、庫存中心四個原有核心頁。
+- Verification：瀏覽器讀回已確認期間切換會改變 Mock KPI／圖表／每日表，商品／owner 搜尋、Top 10、Snapshot、我的負責商品、桌面與行動版素材表橫向捲動均可用；console error = 0。靜態掃描未發現 fetch、XHR、WebSocket、Production URL 或 secrets。
+- Follow-up #1：公司總覽補回 1／7／rolling 30／rolling 90 天的實際 Mock 期間更新，移除首頁原表狀態示意；新增每日廣告表現候選 Mock 視圖與安全資料品質顯示；Product Responsibility 改為多人對多人的隔離 Mock 關係，搜尋與我的負責商品可依任一 Mock 使用者／責任類型篩選。所有正式來源／公式仍待 OPS-002。
+- Follow-up #2：公司期間會同步更新趨勢點／X 軸與品牌五欄比較；每日廣告表僅保留兩筆特定欄位的 Mock 異常示例；我的負責商品改為廣告／行銷人員直接入口。維持多人責任關係、Mock-only 與 READY_FOR_REVIEW。
+- Review／驗收：Claude Review PASS；使用者 UI 驗收通過。Follow-up #1／#2 已完成；Follow-up #2 的桌面 Owner Layout Overflow CSS fix 經 Claude Re-review PASS。v0.2 尚未發布。
