@@ -29,3 +29,7 @@
 | reorder_flag | 是否叫貨 | 進銷存簡單總表（候選，待完整分頁盤點確認） | TBD | UNCONFIRMED |
 | reorder_qty | 叫貨量 | 進銷存簡單總表（候選，待完整分頁盤點確認） | TBD | UNCONFIRMED |
 | product_grade | 商品評級 | 進銷存簡單總表（候選，待完整分頁盤點確認） | TBD | UNCONFIRMED |
+
+## Review Reminder（OPS-005 Claude OPTIONAL-1）
+
+- 素材花費表彙總列中的「整體 CPA」與「整體購物車成本」：在正式 Source／Formula 經 OPS-002 確認前，不得因其出現在彙總列而升級可信狀態；其狀態不得高於對應單列欄位 `cpa`、`cost_per_add_to_cart`（目前均為 UNCONFIRMED）。

@@ -70,3 +70,23 @@
 - Verification (2026-08-20)：GitHub Pages 讀回為 `built`、public、HTTPS enforced、`main` / root；公開首頁與 `assets/styles.css`、`assets/mock-data.js`、`assets/app.js` 均回應 HTTP 200。OPS-003 四個核准 artifact 相對於 Approved source commit 無差異。
 - Review (2026-08-20)：使用者（本 Task 指定 Reviewer）已實際確認公開 Preview 可正常開啟；Codex 唯讀驗證 GitHub Pages = built、`index.html`／`assets/styles.css`／`assets/mock-data.js`／`assets/app.js` 均 HTTP 200。依 Task Status Flow 更新為 REVIEW_PASS。
 - Next action：待使用者宣告收尾後方可標 DONE。
+
+## OPS-005：Product 360 Data Blueprint & Change Impact Analysis
+
+- Owner：Codex
+- Status：REVIEW_PASS
+- Change Level：L3 / L4（規劃與文件）
+- Scope：根據 Feedback Batch #1 建立 `PRODUCT_360_BLUEPRINT.md`，定義 Product 360 的候選 canonical entities、field map、source adapter、time／identity model，以及 v0.2／OPS-002／Future 的 change impact。
+- Required output：`PRODUCT_360_BLUEPRINT.md`、本檔與 `CURRENT_STATE.md` 的同步狀態。
+- Data boundary：不得將未確認欄位、公式、Meta action mapping、來源、snapshot 結構或 Product ↔ Ad Material mapping 標成 CONFIRMED；必須保留 Source Candidate／TBD。
+- Explicitly deferred：調爆人工備註、正式登入／身份／權限、任何 Production integration、素材歸因規則及 NAS Automation 實作。
+- Prohibited：不得修改 `index.html` 或 `assets/`；不得連線 Google Sheets／Meta；不得讀寫 NAS／Excel 正式資料；不得新增排程、建立登入、修改 Production、部署或 commit。
+- Acceptance：
+  - Blueprint 包含 Product、Brand、Daily Product Performance、Intraday Snapshot、Inventory Snapshot、Product Responsibility、SKU / Variant、Ad Material Performance 的用途、唯一 ID 與時間粒度。
+  - Field Map 完整列出已知 Product 360 及素材花費表候選欄位、來源候選、未確認狀態與 history requirement。
+  - Time Model 明確區分 daily final、intraday snapshot、rolling 4／7／30 days 與 calendar month。
+  - Feedback Batch #1 各項均有 L1–L4 與 Mock／OPS-002／Future disposition。
+  - Open Questions 包含 Meta 購買率、四時段 snapshot、NAS／Excel、owner、ORIGINAL STATUS、購物車率與 Product ↔ Material mapping。
+- Review (2026-08-20)：Claude Review PASS（BLOCKER 0／IMPORTANT 0），使用者批准 Review PASS。
+- Review follow-up（Claude OPTIONAL-1）：素材花費表彙總列的「整體 CPA」「整體購物車成本」在正式 Source／Formula 確認前，不得因彙總列而升級可信狀態；提醒已同步記錄於 `DATA_DICTIONARY.md`。
+- Handoff：Review PASS；commit 由使用者批准後執行。
